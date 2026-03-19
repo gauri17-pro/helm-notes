@@ -39,6 +39,11 @@ helm show chart nginx-chart
 helm show values nginx-chart
 ```
 
+- To check the status of the chart
+```
+helm status nginx
+```
+
 - Check the desired pods running
 
 - Modify the replicaCount to 2
