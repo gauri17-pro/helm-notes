@@ -45,7 +45,7 @@ helm history nginx-chart
 
 - You can now see two revisions
 
-- You can revert to the previous revision using rollback command
+- You can revert to the previous revision using the rollback command
 ```
 helm rollback nginx 1
 ```
@@ -67,3 +67,39 @@ helm install dev-nginx nginx-chart/ -f values-dev.yaml
 helm install prod-nginx nginx-chart/ -f values-prod.yaml
 ```
 
+- We can see the details of the chart
+```
+helm show chart nginx-chart
+```
+
+## Dealing with Repos 
+
+- Adding repos to the local helm repo
+```
+helm repo add bitnami https://charts.bitnami.com/bitnami
+```
+
+- Update repos
+```
+helm repo update
+```
+
+- List configured repositories
+```
+helm repo list
+```
+
+- Remove a repository
+```
+helm repo remove bitnami
+```
+
+- Search for charts in added repos
+```
+helm search repo bitnami
+```
+
+- Search for charts in artifacthub.io
+```
+helm search hub bitnami
+```
