@@ -29,6 +29,16 @@ helm install nginx nginx-chart
 helm list
 ```
 
+- The chart can be viewed
+```
+helm show chart nginx-chart
+```
+
+- To view the values for the chart
+```
+helm show values nginx-chart
+```
+
 - Check the desired pods running
 
 - Modify the replicaCount to 2
@@ -74,7 +84,7 @@ helm show chart nginx-chart
 
 ## Dealing with Repos 
 
-- Adding repos to the local helm repo
+- Adding repos to the local Helm repo
 ```
 helm repo add bitnami https://charts.bitnami.com/bitnami
 ```
@@ -102,4 +112,9 @@ helm search repo bitnami
 - Search for charts in artifacthub.io
 ```
 helm search hub bitnami
+```
+
+- Installing a repo
+```
+helm install my-nginx bitnami/nginx
 ```
