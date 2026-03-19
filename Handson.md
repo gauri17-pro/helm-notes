@@ -1,4 +1,6 @@
-# Dealing with Charts
+# Dealing with Helm Charts
+
+## Charts creation and Management 
 
 - Create a chart
 ```
@@ -7,11 +9,61 @@ helm create nginx-chart
 
 - Keep all the files that are required and remove the rest
 
+- Check the syntax
+```
+helm lint nginx-chart
+```
+
+- Check the templates after making the desired changes
+```
+helm template nginx nginx-chart
+```
+
 - Install the chart using the command below
 ```
 helm install nginx nginx-chart
 ```
 
+- We can list all the releases
+```
+helm list
+```
+
 - Check the desired pods running
 
-- 
+- Modify the replicaCount to 2
+
+- Upgrade the release using the command
+```
+helm upgrade nginx nginx-chart
+```
+
+- You can now check the history
+```
+helm history nginx-chart
+```
+
+- You can now see two revisions
+
+- You can revert to the previous revision using rollback command
+```
+helm rollback nginx 1
+```
+
+## Deploying across multiple environments 
+
+- Create namespaces for different environments
+
+- Make relevant changes inside the templates
+```
+{{- if .Values.namespace }}
+  namespace: {{ .Values.namespace }}
+{{- end }}
+```
+
+- For creating another release for the dev and prod environments, create a different values file
+```
+helm install dev-nginx nginx-chart/ -f values-dev.yaml
+helm install prod-nginx nginx-chart/ -f values-prod.yaml
+```
+
